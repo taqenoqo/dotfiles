@@ -10,5 +10,5 @@
 
 ## 調査記録
 
-- Playwright の MCP ツールは `file:` の URL を開けない。生成した HTML の表示確認は、出力先のディレクトリを `python3 -m http.server --bind 127.0.0.1` で配信して開く。作業ファイルはリポジトリ直下の `.playwright-mcp/` に作られるので、確認後に消す。
+- Playwright の MCP ツールは `file:` の URL を開けない。生成した HTML の表示確認は、出力先のディレクトリを `python3 -m http.server --bind 127.0.0.1` で配信して開く。作業ファイルはリポジトリ直下の `.playwright-mcp/` に作られるので、確認後に消す。サンドボックスの中では、サーバの bind が `Operation not permitted` で失敗するので、サンドボックスの外で起動する。スクリーンショットの保存先は、リポジトリの下に限られる。
 - `playwright-cli` も既定では `file:` を開けない (`Allowed protocols: http:, https:, about:, data:`)。`run-code` の `page.goto` でも同じ。`{"allowUnrestrictedFileAccess": true}` を書いた設定ファイルを `open --config=` で渡すと開ける (microsoft/playwright#39560)。
