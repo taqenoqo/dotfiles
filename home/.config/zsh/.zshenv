@@ -16,7 +16,6 @@ fi
 
 if [ -x "/opt/homebrew/bin/brew" ]; then
     eval $(/opt/homebrew/bin/brew shellenv)
-    export PATH=/usr/local/bin:$PATH
 fi
 
 if [ -e "/usr/local/share/zsh-completions" ]; then

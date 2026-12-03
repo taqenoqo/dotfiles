@@ -19,3 +19,4 @@
 ## 調査記録
 
 - 対話シェルの切り分けで `HOME` を差し替えても、tmux から継承した `ZDOTDIR` が優先され本物の設定が読まれる。差し替えるなら `ZDOTDIR` を直接指定する。
+- `/usr/local/bin` を Homebrew より前に置かない。Intel 時代のバイナリ (旧 AWS CLI など) が残っていると、Rosetta の無い Apple Silicon で `Bad CPU type` になる。path_helper は Homebrew を PATH の後ろに回すが、その後の `brew shellenv` が先頭に戻すので、追加の PATH 操作は要らない。
