@@ -129,7 +129,7 @@ autocmd FileType * setlocal formatoptions=roql
 set backupskip=/tmp/*,/private/tmp/*
 
 " diff 設定
-set diffopt=filler,context:10,iwhite,closeoff,internal,algorithm:minimal
+set diffopt=filler,context:10,iwhite,closeoff,internal,algorithm:patience
 
 " 折り畳み設定
 set foldlevel=2
