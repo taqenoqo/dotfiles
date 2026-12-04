@@ -29,3 +29,5 @@
 - sudo 1.9.17 は、コマンドを実際に実行すると、stdin/stdout/stderr をすべてリダイレクトしても端末の先行入力を捨てる。認証に失敗して実行しなかった場合は捨てない。`$ZDOTDIR/.zshrc.local` の `sudo -n pmset` がこれに当たり、tmux が `send-keys` で送った `cd` と `vim` が画面にエコーされたまま実行されなかった。`( sudo … & )` でバックグラウンド実行すれば捨てない。
 - `break-pane -W` の `-x`/`-y` (大きさ) と `-X`/`-Y` (位置) の `%` は別々に切り捨てられるため、余白を揃えたつもりでも端数が下と右に寄る。中央に置くには、位置を指定せずに `move-pane -P centre` を続ける。
 - `terminal-overrides` の `U8=0` は罫線を ACS に強制するが、効くのは ACS 属性の付いた文字だけ。`pane-border-lines heavy` / `double` は UTF-8 の文字で描かれるので、`U8=0` のままでも太線になる (`window-border.c`、`tty-acs.c` の `tty_acs_needed`)。
+- アクティブなペインの色は、`window-active-style` の fg/bg が `default` なら `window-style` の値を引き継ぐ (`tty.c` の `tty_default_colours`)。`window-style` で非アクティブなペインに背景色を付けるときは、`window-active-style bg=terminal` で端末の背景色に戻す。
+- `dim=N%` で非アクティブなペインを暗くする案は不採用。割合が整数しか受け付けずカラーコードが切りの良い値にならないうえ、tmux 3.8 では `pane-border-style` の `dim=` が受け付けるだけで効かず (master では効く)、枠線の背景だけ色を手で合わせる必要があった。
